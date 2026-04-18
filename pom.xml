@@ -46,41 +46,38 @@
     </dependencies>
 
     <build>
-        <pluginManagement>
-            <plugins>
-                <!-- For compilation -->
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-compiler-plugin</artifactId>
-                    <version>3.8.1</version>
-                </plugin>
-                <!-- For checking code style -->
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-checkstyle-plugin</artifactId>
-                    <version>3.6.0</version>
-                    <!-- Locate the checkstyle.xml file -->
-                    <configuration>
-                        <encoding>UTF-8</encoding>
-                        <configLocation>config/checkstyle/checkstyle.xml</configLocation>
-                        <failOnViolation>true</failOnViolation>
-                        <failsOnError>true</failsOnError>
-                        <consoleOutput>true</consoleOutput>
-                    </configuration>
-                    <!-- Set this up to run automatically on `mvn verify` -->
-                    <!-- This should run after compilation -->
-                    <executions>
-                        <execution>
-                            <phase>verify</phase>
-                            <goals>
-                                <!-- To run checkstyle:check -->
-                                <goal>check</goal>
-                            </goals>
-                        </execution>
-                    </executions>
-                </plugin>
-            </plugins>
-        </pluginManagement>
+        <plugins>
+            <!-- For compilation -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <!-- For checking code style -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <version>3.6.0</version>
+                <!-- Locate the checkstyle.xml file -->
+                <configuration>
+                    <encoding>UTF-8</encoding>
+                    <configLocation>config/checkstyle/checkstyle.xml</configLocation>
+                    <failOnViolation>true</failOnViolation>
+                    <consoleOutput>true</consoleOutput>
+                </configuration>
+                <!-- Set this up to run automatically on `mvn verify` -->
+                <!-- This should run after compilation -->
+                <executions>
+                    <execution>
+                        <phase>verify</phase>
+                        <goals>
+                            <!-- To run checkstyle:check -->
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
     </build>
 
     <!-- Generate checkstyle docs when executing `mvn site` -->
@@ -97,6 +94,10 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
                 <version>3.6.0</version>
+                <configuration>
+                    <encoding>UTF-8</encoding>
+                    <configLocation>config/checkstyle/checkstyle.xml</configLocation>
+                </configuration>
                 <reportSets>
                     <reportSet>
                         <reports>
